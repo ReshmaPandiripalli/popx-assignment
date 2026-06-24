@@ -1,6 +1,19 @@
+import { useEffect, useState } from "react";
 import PageNavigation from "../components/PageNavigation";
 
 function Profile() {
+  const [user, setUser] = useState({});
+
+  useEffect(() => {
+    const data = JSON.parse(
+      localStorage.getItem("user")
+    );
+
+    if (data) {
+      setUser(data);
+    }
+  }, []);
+
   return (
     <div>
       <PageNavigation current={4} />
@@ -31,33 +44,43 @@ function Profile() {
           }}
         >
           <img
-            src="https://i.pravatar.cc/100"
+            src={
+              user.photo ||
+              "https://i.pravatar.cc/100"
+            }
             alt="profile"
             style={{
               width: "75px",
               height: "75px",
               borderRadius: "50%",
+              objectFit: "cover",
             }}
           />
 
           <div>
-            <h3>Marry Doe</h3>
-            <p>marrydoe@gmail.com</p>
+            <h3>{user.fullName}</h3>
+            <p>{user.email}</p>
           </div>
         </div>
 
-        <p
+        <div
           style={{
             marginTop: "20px",
-            lineHeight: "1.7",
-            color: "#555",
+            lineHeight: "1.8",
           }}
         >
-          Lorem Ipsum Dolor Sit Amet, Consetetur
-          Sadipscing Elitr, Sed Diam Nonumy
-          Eirmod Tempor Invidunt Ut Labore Et
-          Dolore Magna Aliquyam Erat.
-        </p>
+          <p>
+            <strong>Phone:</strong> {user.phone}
+          </p>
+
+          <p>
+            <strong>Company:</strong> {user.company}
+          </p>
+
+          <p>
+            <strong>Agency:</strong> {user.agency}
+          </p>
+        </div>
       </div>
     </div>
   );

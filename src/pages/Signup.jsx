@@ -1,8 +1,47 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PageNavigation from "../components/PageNavigation";
 
 function Signup() {
   const navigate = useNavigate();
+
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [company, setCompany] = useState("");
+  const [agency, setAgency] = useState("Yes");
+  const [photo, setPhoto] = useState("");
+
+  const handlePhotoUpload = (e) => {
+    const file = e.target.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+
+      reader.onloadend = () => {
+        setPhoto(reader.result);
+      };
+
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSubmit = () => {
+    const user = {
+      fullName,
+      phone,
+      email,
+      password,
+      company,
+      agency,
+      photo,
+    };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    navigate("/profile");
+  };
 
   return (
     <div
@@ -24,27 +63,66 @@ function Signup() {
       <div style={{ marginTop: "20px" }}>
         <div className="input-group">
           <label>Full Name *</label>
-          <input />
+          <input
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+          />
         </div>
 
         <div className="input-group">
           <label>Phone Number *</label>
-          <input />
+          <input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
         </div>
 
         <div className="input-group">
           <label>Email Address *</label>
-          <input />
+          <input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
         </div>
 
         <div className="input-group">
           <label>Password *</label>
-          <input type="password" />
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
 
         <div className="input-group">
           <label>Company Name</label>
-          <input />
+          <input
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
+        </div>
+
+        <div className="input-group">
+          <label>Profile Photo</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handlePhotoUpload}
+          />
+
+          {photo && (
+            <img
+              src={photo}
+              alt="preview"
+              style={{
+                width: "100px",
+                height: "100px",
+                borderRadius: "50%",
+                objectFit: "cover",
+                marginTop: "10px",
+              }}
+            />
+          )}
         </div>
 
         <p style={{ fontWeight: "600" }}>
@@ -56,7 +134,8 @@ function Signup() {
             <input
               type="radio"
               name="agency"
-              defaultChecked
+              checked={agency === "Yes"}
+              onChange={() => setAgency("Yes")}
             />
             Yes
           </label>
@@ -65,6 +144,8 @@ function Signup() {
             <input
               type="radio"
               name="agency"
+              checked={agency === "No"}
+              onChange={() => setAgency("No")}
             />
             No
           </label>
@@ -74,7 +155,7 @@ function Signup() {
       <div style={{ marginTop: "auto" }}>
         <button
           className="btn primary"
-          onClick={() => navigate("/profile")}
+          onClick={handleSubmit}
         >
           Create Account
         </button>
